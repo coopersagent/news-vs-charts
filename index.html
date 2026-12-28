@@ -163,5 +163,5 @@ function mine(){const k=slot(),pick=calls[k.d]||{},name=day(k.d,{weekday:'long',
 $('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=slot().d,c=calls[d]??={},v=+b.dataset.v;c[b.dataset.y]===v?delete c[b.dataset.y]:c[b.dataset.y]=v;save();mine();$(b.id).focus()});
 $('more').addEventListener('click',()=>{all=true;log()});
 const take=d=>{if(d&&d.now&&d.days&&(!D||d.updated>D.updated)){D=d;draw()}};
-fetch('data.json').then(r=>r.json()).then(take).catch(()=>{setTimeout(()=>{if(!D)$('sub').textContent="Couldn't load the latest scan. Please try again in a minute."},8000)});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(take).catch(()=>{setTimeout(()=>{if(!D)$('sub').textContent="Couldn't load the latest scan. Please try again in a minute."},8000)});
 }</script></body></html>
