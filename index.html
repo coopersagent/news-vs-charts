@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>News vs charts</title>
+<meta name="description" content="Where the news and the charts lean for the Nasdaq and S&amp;P 500 today, and how often each has been right.">
+<link rel="canonical" href="https://coopersagent.github.io/news-vs-charts/">
+<meta property="og:title" content="News vs charts"><meta property="og:description" content="Where the news and the charts lean for the Nasdaq and S&amp;P 500 today, and how often each has been right."><meta property="og:url" content="https://coopersagent.github.io/news-vs-charts/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4b5551,#a9bab1);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#cfded6,#234232);--green:#00a862;--deep:light-dark(#00754a,#35d192)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(28px,4vw,56px) max(16px,5vw)}.in{max-width:1160px;margin:auto}
+.top{background:var(--green);color:#07130d}.top .sub{margin-top:12px;font-weight:500}
+.how{margin-top:26px;font-size:15px}
+.old{margin-top:16px;background:#07130d;color:#fff;padding:12px 16px;font-weight:500}
+.mist{background:var(--mist)}.soft{color:var(--soft)}
+.scale{margin-top:clamp(24px,3.5vw,44px);display:grid;gap:30px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center}
+.row h3{font-size:24px}.row small{font-size:14px;display:block;margin-top:4px}
+.track{position:relative;height:104px}
+.track .rail,.track .gap{position:absolute;top:50px;height:4px;background:#07130d;opacity:.32;left:0;right:0}
+.track .gap{opacity:1;right:auto}
+.track i{position:absolute;top:44px;width:2px;height:16px;background:#07130d;opacity:.55}
+.pin{position:absolute;transform:translateX(-50%);padding:5px 14px;font-weight:600;font-size:16px;white-space:nowrap}
+.news{top:0;background:#07130d;color:#fff}.chart{bottom:0;background:#fff;color:#07130d}
+.pin::after{content:"";position:absolute;left:50%;width:3px;height:16px;margin-left:-1.5px;background:inherit}
+.news::after{top:100%}.chart::after{bottom:100%}
+.ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:14px;font-weight:500;line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:28px}
+.two h3{margin-bottom:12px}.two p+h3,.two ul+h3{margin-top:26px}
+.pts li{padding:10px 0;border-top:1px solid var(--line)}
+.tf{width:100%}.stat{margin-top:26px;display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 116px;gap:16px;align-items:center}
+.bar .b{height:34px;background:var(--line);position:relative}.bar .b span{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.bar .b::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.bar .big{font-size:24px}.bar small{font:14px Inter,sans-serif;color:var(--soft);display:block}
+.note{margin-top:22px;font-size:15px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);font-weight:400}th{font-weight:600;font-size:14px}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+.ok{color:var(--deep);font-weight:600}.no{color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+button{font:600 16px Inter,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);min-height:44px;padding:0 18px;cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.seg{display:flex}.seg button+button{margin-left:-2px}
+.mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);margin-top:24px}
+.mine .seg{margin-top:12px}.mine .seg button{flex:1;padding:0 6px}
+#more{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.src li{padding:7px 0;overflow-wrap:anywhere}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:12px}.two,.mine{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 104px;gap:8px 14px}.bar>:first-child{grid-column:1/-1}table{font-size:15px}.pin{font-size:15px;padding:5px 9px}.ends{font-size:13px}}
+</style></head><body>
+<header class="band top"><div class="in">
+<h1 id="title">News vs charts</h1><p class="sub" id="sub">Loading the latest scan…</p>
+<p class="old" id="old" hidden></p>
+<div class="scale" id="scale"></div>
+<p class="how">The lines mark the edges of each call. Where a pin sits inside its zone shows how strong the lean is: for news, how one-sided the headlines are and how sure the read is; for charts, how far price is from its 20-bar average on the three time frames.</p>
+</div></header>
+<main id="main" hidden>
+<section class="band"><div class="in"><h2>Why they lean that way</h2>
+<div class="two"><div><h3>What the news says</h3><p id="summary"></p><ul class="pts" id="drivers" style="margin-top:14px"></ul></div>
+<div><h3>What the charts say</h3><p class="soft">The trend on three time frames. Daily and 4-hour have to agree before the charts take a side.</p>
+<table id="tf"></table>
+<div id="coming"><h3 style="margin-top:28px">On the calendar</h3><ul class="pts" id="events"></ul></div></div></div>
+</div></section>
+<section class="band mist"><div class="in"><h2>Your call</h2>
+<p class="soft" id="mineNote" style="margin-top:10px"></p>
+<div class="mine" id="mine"></div><p class="note" id="mineScore"></p>
+</div></section>
+<section class="band"><div class="in"><h2>How often each has been right</h2>
+<div class="stat" id="stat"></div>
+<p class="note" id="method"></p></div></section>
+<section class="band mist"><div class="in"><div class="head"><h2>Day by day</h2>
+<div class="seg" role="group" aria-label="Index"><button id="tabNQ" aria-pressed="true">Nasdaq</button><button id="tabES" aria-pressed="false">S&amp;P 500</button></div></div>
+<table><thead><tr><th>Day</th><th>News</th><th>Charts</th><th>Move after</th></tr></thead><tbody id="log"></tbody></table>
+<button id="more">Show all days</button></div></section>
+<section class="band"><div class="in">
+<details><summary>News sources for this scan</summary><ul class="src" id="src"></ul></details>
+<p class="note">Updates on trading days after the 9:00 and 10:00 AM New York scans, and again after the close. <span id="upd"></span></p>
+<p class="note"><b>The original page is <a href="https://coopersagent.github.io/news-vs-charts">coopersagent.github.io/news-vs-charts</a>.</b> It is the only one that gets daily updates. Copies stay frozen on the day they were made. Please share this link, not a copy. All rights reserved.</p>
+<p class="note">This is research, not financial advice, and not a recommendation to buy or sell anything. The news read is written by an AI and can be wrong. Past results don't predict future ones. Futures trading can lose more than you put in.</p>
+</div></section></main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NM={NQ:'Nasdaq',ES:'S&P 500'},FUT={NQ:'NQ and MNQ futures',ES:'ES and MES futures'},W={'-1':'Short',0:'Neutral',1:'Long'},LV=['strong short','short','neutral','long','strong long'],Y=['NQ','ES'];
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o),pct=(a,b)=>b?Math.round(a/b*100):0,sg=Math.sign;
+const mv=x=>x==null?'':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2)+'%';
+const lines=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+let D=null,idx='NQ',all=false,calls={};
+try{idx=localStorage.nvcIdx==='ES'?'ES':'NQ';calls=JSON.parse(localStorage.nvcCalls||'{}')||{}}catch{}
+const save=()=>{try{localStorage.nvcIdx=idx;localStorage.nvcCalls=JSON.stringify(calls)}catch{}};
+const ny=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,m:p.hour*60+ +p.minute,wk:!/Sat|Sun/.test(p.weekday)}};
+const title=n=>{const c=Y.filter(y=>sg(n[y].news)*sg(n[y].chart)<0),same=f=>sg(n.NQ[f])===sg(n.ES[f]),w=v=>v?'lean '+W[sg(v)].toLowerCase():'are neutral';
+ if(c.length===2)return'News and charts point opposite ways';
+ if(c.length===1)return`News and charts disagree on the ${NM[c[0]]}`;
+ if(same('news')&&same('chart')){const a=sg(n.NQ.news),b=sg(n.NQ.chart);if(a===b)return a?`News and charts both lean ${W[a].toLowerCase()}`:'News and charts are both neutral';
+  return a?`News leans ${W[a].toLowerCase()}, charts are neutral`:`Charts ${w(b)}, news is neutral`}
+ return'A mixed read from news and charts'};
+function draw(){const n=D.now,t=ny();
+ $('title').textContent=title(n);
+ $('sub').textContent=`${n.d===t.d?'Today, ':''}${day(n.d,{weekday:'long',month:'long',day:'numeric'})}, scan saved at ${n.time.replace(' ET','')} New York time`;
+ $('scale').innerHTML='<div class="row" aria-hidden="true"><span></span><div class="ends">'+LV.map(x=>`<span>${x[0].toUpperCase()+x.slice(1)}</span>`).join('')+'</div></div>'+Y.map(y=>{const e=n[y],p=v=>10+(v+2)*20,a=p(e.newsAt??e.news),b=p(e.chartAt??e.chart),k=sg(e.news)*sg(e.chart);
+  return`<div class="row"><div><h3>${esc(NM[y])}</h3><small>${k<0?'They disagree':k>0?'They agree':!e.news&&!e.chart?'Both neutral':'One is neutral'}${e.mv!=null?`. It then moved ${mv(e.mv)}`:''}</small></div><div class="track" role="img" aria-label="News ${LV[e.news+2]}, charts ${LV[e.chart+2]}"><span class="rail"></span>${[20,40,60,80].map(x=>`<i style="left:${x}%"></i>`).join('')}<span class="gap" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></span><span class="pin news" style="left:${a}%">News</span><span class="pin chart" style="left:${b}%">Charts</span></div></div>`}).join('');
+ $('summary').textContent=n.summary+(n.shift?' '+n.shift:'');
+ $('drivers').innerHTML=Y.map(y=>`<li><b>${esc(NM[y])}:</b> ${esc(n[y].why)} <span class="soft">(${({HIGH:'high',MED:'medium',LOW:'low'})[n[y].newsConf]||'no'} confidence)</span></li>`).join('')+lines(n.drivers)+lines((n.megacaps||[]).filter(x=>!/^all quiet/i.test(x)));
+ $('tf').innerHTML='<thead><tr><th>Trend</th><th>Daily</th><th>4-hour</th><th>1-hour</th></tr></thead>'+Y.map(y=>`<tr><td>${esc(NM[y])}</td>${['d1','h4','h1'].map(k=>{const v=String(n[y][k]||'–');return`<td>${esc(v[0]+v.slice(1).toLowerCase())}</td>`}).join('')}</tr>`).join('');
+ $('events').innerHTML=lines([...(n.events||[]),...(n.earnings||[]).filter(x=>!/none notable/i.test(x))]);$('coming').hidden=!$('events').innerHTML;
+ const s=D.stats,f=s.fightNews+s.fightChart;
+ $('stat').innerHTML=[['News',s.newsR,s.newsN],['Charts',s.chartR,s.chartN],['When both agree',s.agreeR,s.agreeN],['News, when they disagree',s.fightNews,f]].map(([a,r,k])=>`<div class="bar"><span>${a}</span><div class="b"><span style="width:${pct(r,k)}%"></span></div><div class="big">${k?pct(r,k)+'%':'–'}<small>${r} of ${k}</small></div></div>`).join('');
+ $('method').textContent=`Since ${day(D.since,{month:'long',day:'numeric',year:'numeric'})}, counting both indexes. The line in the middle of each bar is a coin flip. Each call is scored from the price at the scan time (10:00, or the 9:30 open on days with only a 9:00 scan) to the close. Neutral calls and scans saved too late aren't counted; a 10:00 scan can be saved up to 20 minutes after that price. The sample is small and the two indexes usually move together, so treat this as a log, not proof of an edge.`;
+ $('src').innerHTML=(n.sources||[]).filter(u=>/^https:\/\//.test(u)).map(u=>{let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch{}return`<li><a href="${esc(u)}" rel="noopener">${esc(h||u)}</a></li>`}).join('');
+ $('upd').textContent='Last update: '+new Date(D.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+' New York time.';
+ const old=Math.floor((Date.now()-Date.parse(D.updated))/864e5);const away=location.hostname!=='coopersagent.github.io'&&location.hostname!=='localhost';$('old').hidden=old<5&&!away;
+ $('old').innerHTML=`${away?'This is a copy.':`This data is ${old} days old.`} The live page is <a href="https://coopersagent.github.io/news-vs-charts">here</a>.`;
+ log();mine();$('main').hidden=false}
+function log(){Y.forEach(y=>$('tab'+y).setAttribute('aria-pressed',y===idx));
+ const R=all?D.days:D.days.slice(0,10);
+ $('log').innerHTML=R.map(r=>{const e=r[idx],c=b=>{const w=W[b];if(!b||e.mv==null||r.late||!e.mv)return w;const g=sg(e.mv)===b;return`<span class="${g?'ok':'no'}">${w} <span aria-label="${g?'right':'wrong'}">${g?'✓':'✗'}</span></span>`};
+  return`<tr><td>${esc(day(r.d,{month:'short',day:'numeric'}))}</td><td>${c(e.n)}</td><td>${c(e.t)}</td><td>${e.mv==null?'–':mv(e.mv)}${r.late?' <span class="soft">late scan</span>':''}</td></tr>`}).join('');
+ $('more').hidden=all||D.days.length<=10;$('more').textContent=`Show all ${D.days.length} days`}
+function mine(){const t=ny(),open=t.wk&&t.m<620,today=calls[t.d]||{};
+ $('mineNote').textContent=open?'Pick a side for today before 10:20 AM New York time. Your calls are saved in this browser only; nobody else sees them.':'Calls for the day close at 10:20 AM New York time, so nobody scores on a move they already saw. Come back before then on the next trading day.';
+ $('mine').innerHTML=Y.map(y=>`<div><h3>${esc(NM[y])} <span class="soft" style="font-size:15px">${FUT[y]}</span></h3><div class="seg" role="group" aria-label="${esc(NM[y])} call">${[-1,0,1].map(v=>`<button id="c${y}${v+1}" data-y="${y}" data-v="${v}" aria-pressed="${today[y]===v}" ${open?'':'disabled'}>${W[v]}</button>`).join('')}</div></div>`).join('');
+ let me=0,nn=0,nw=0,nk=0,ct=0,ck=0,wait=0;for(const d in calls){const r=D.days.find(x=>x.d===d);for(const y of Y){const v=calls[d][y];if(!v)continue;const m=r&&r[y].mv;if(!m){wait++;continue}nn++;me+=v===sg(m);if(!r.late){if(r[y].n){nk++;nw+=r[y].n===sg(m)}if(r[y].t){ck++;ct+=r[y].t===sg(m)}}}}
+ $('mineScore').textContent=nn?`You: ${me} of ${nn} right. On the same days, news got ${nw} of ${nk} and charts ${ct} of ${ck}.${wait?` ${wait} waiting for a close.`:''}`:wait?`${wait} call${wait>1?'s':''} saved, scored after the close.`:'Your score against the news and the charts shows up here once you have made a call.'}
+$('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=ny();if(!t.wk||t.m>=620)return mine();const c=calls[t.d]??={},v=+b.dataset.v;c[b.dataset.y]===v?delete c[b.dataset.y]:c[b.dataset.y]=v;save();mine();$(b.id).focus()});
+Y.forEach(y=>$('tab'+y).addEventListener('click',()=>{idx=y;save();log()}));
+$('more').addEventListener('click',()=>{all=true;log()});
+const take=d=>{if(d&&d.now&&d.days&&(!D||d.updated>D.updated)){D=d;draw()}};
+fetch('data.json').then(r=>r.json()).then(take).catch(()=>{setTimeout(()=>{if(!D)$('sub').textContent="Couldn't load the latest scan. Please try again in a minute."},8000)});
+}</script></body></html>
