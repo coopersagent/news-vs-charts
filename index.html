@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4b5551,#a9bab1);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#cfded6,#234232);--green:#00a862;--deep:light-dark(#00754a,#35d192)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#4b5551,#a9bab1);--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#cfded6,#234232);--green:#00a862;--deep:light-dark(#00754a,#35d192);--up:light-dark(#00754a,#35d192);--dn:light-dark(#c0271f,#ff7d73);--dnbg:light-dark(#f2b8b2,#7a2722)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -16,19 +16,20 @@ h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-
 h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:20px}
 p{margin:0;max-width:68ch}a{color:inherit}ul{margin:0;padding:0;list-style:none}
 .band{padding:clamp(28px,4vw,56px) max(16px,5vw)}.in{max-width:1160px;margin:auto}
-.top{background:var(--green);color:#07130d}.top .sub{margin-top:12px;font-weight:500}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+.top{background:#07130d;color:#eef6f1;--up:#35d192;--dn:#ff7d73}.top .sub{margin-top:12px;font-weight:500}
 .how{margin-top:26px;font-size:15px}
-.old{margin-top:16px;background:#07130d;color:#fff;padding:12px 16px;font-weight:500}
+.old{margin-top:16px;background:#fff;color:#07130d;padding:12px 16px;font-weight:500}
 .mist{background:var(--mist)}.soft{color:var(--soft)}
 .scale{margin-top:clamp(24px,3.5vw,44px);display:grid;gap:30px}
 .row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center}
 .row h3{font-size:24px}.row small{font-size:14px;display:block;margin-top:4px}
 .track{position:relative;height:104px}
-.track .rail,.track .gap{position:absolute;top:50px;height:4px;background:#07130d;opacity:.32;left:0;right:0}
-.track .gap{opacity:1;right:auto}
-.track i{position:absolute;top:44px;width:2px;height:16px;background:#07130d;opacity:.55}
+.track .rail{position:absolute;top:47px;height:10px;left:0;right:0;background:linear-gradient(90deg,#e0382e 0 20%,#ff7d73 20% 40%,#5f6f67 40% 60%,#35d192 60% 80%,#00a862 80%)}
+.track i{position:absolute;top:43px;width:2px;height:18px;background:#07130d}
 .pin{position:absolute;transform:translateX(-50%);padding:5px 14px;font-weight:600;font-size:16px;white-space:nowrap}
-.news{top:0;background:#07130d;color:#fff}.chart{bottom:0;background:#fff;color:#07130d}
+.news{top:0}.chart{bottom:0}.pin{background:#dfe7e3;color:#07130d}.pin.p1{background:#35d192}.pin.p-1{background:#ff7d73}
+.say{grid-column:2;margin-top:2px}.say b{font-weight:600}.say p+p{margin-top:6px}
 .pin::after{content:"";position:absolute;left:50%;width:3px;height:16px;margin-left:-1.5px;background:inherit}
 .news::after{top:100%}.chart::after{bottom:100%}
 .ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:14px;font-weight:500;line-height:1.2}
@@ -37,17 +38,16 @@ p{margin:0;max-width:68ch}a{color:inherit}ul{margin:0;padding:0;list-style:none}
 .pts li{padding:10px 0;border-top:1px solid var(--line)}
 .tf{width:100%}.stat{margin-top:26px;display:grid;gap:18px}
 .bar{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 116px;gap:16px;align-items:center}
-.bar .b{height:34px;background:var(--line);position:relative}.bar .b span{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.bar .b{height:34px;background:var(--dnbg);position:relative}.bar .b span{position:absolute;inset:0 auto 0 0;background:var(--green)}
 .bar .b::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
 .bar .big{font-size:24px}.bar small{font:14px Inter,sans-serif;color:var(--soft);display:block}
 .note{margin-top:22px;font-size:15px;color:var(--soft)}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);font-weight:400}th{font-weight:600;font-size:14px}
 th:last-child,td:last-child{text-align:right;padding-right:0}
-.ok{color:var(--deep);font-weight:600}.no{color:var(--soft)}
 .head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
 button{font:600 16px Inter,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);min-height:44px;padding:0 18px;cursor:pointer;border-radius:0}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button[data-v="1"]{color:var(--up)}button[data-v="-1"]{color:var(--dn)}button[data-v="1"][aria-pressed=true]{background:var(--up);color:var(--bg)}button[data-v="-1"][aria-pressed=true]{background:var(--dn);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .seg{display:flex}.seg button+button{margin-left:-2px}
 .mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);margin-top:24px}
@@ -60,7 +60,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .days summary::after{content:"+";font-size:24px;line-height:1;font-weight:500;width:24px;text-align:center}.days details[open] summary::after{content:"−"}
 .days .body{padding:2px 40px 20px 134px}.src{margin-top:12px}.src li{padding:7px 0;overflow-wrap:anywhere}.src b{font-weight:600}
 #mineLog{max-width:760px}
-@media(max-width:760px){.days summary b{flex-basis:98px}.days summary{gap:12px}.days .body{padding:2px 0 18px}.row{grid-template-columns:1fr;gap:12px}.two,.mine{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 104px;gap:8px 14px}.bar>:first-child{grid-column:1/-1}table{font-size:15px}.pin{font-size:15px;padding:5px 9px}.ends{font-size:13px}}
+.zt{margin-top:18px;border-bottom:1px solid var(--line)}.zt li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px}.zt .r span{font-weight:500}.zt .r{font:500 24px/1.2 "Space Grotesk",sans-serif;grid-row:span 2;align-self:center;text-align:right}
+@media(max-width:760px){.say{grid-column:1}.days summary b{flex-basis:98px}.days summary{gap:12px}.days .body{padding:2px 0 18px}.row{grid-template-columns:1fr;gap:12px}.two,.mine{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 104px;gap:8px 14px}.bar>:first-child{grid-column:1/-1}table{font-size:15px}.pin{font-size:15px;padding:5px 9px}.ends{font-size:13px}}
 </style></head><body>
 <header class="band top"><div class="in">
 <h1 id="title">News vs charts</h1><p class="sub" id="sub">Loading the latest scan…</p>
@@ -80,6 +81,9 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <table id="tf"></table>
 <div id="coming"><h3 style="margin-top:28px">On the calendar</h3><ul class="pts" id="events"></ul></div></div></div>
 </div></section>
+<section class="band mist" id="ztBox" hidden><div class="in"><h2>Zone Turn trades from <span id="ztDay"></span></h2>
+<p class="soft" style="margin-top:10px">Zone Turn is a rule-based strategy: price reaches a supply or demand zone, then two 3-minute candles turn away from it. These are simulated trades from its paper version on Nasdaq and S&amp;P 500 futures, shown after the day is over.</p>
+<ul class="zt" id="zt"></ul><p class="note" id="ztSum"></p></div></section>
 <section class="band"><div class="in"><h2>How often each has been right</h2>
 <div class="stat" id="stat"></div>
 <p class="note" id="method"></p></div></section>
@@ -97,7 +101,9 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const NM={NQ:'Nasdaq',ES:'S&P 500'},FUT={NQ:'NQ and MNQ futures',ES:'ES and MES futures'},W={'-1':'Short',0:'Neutral',1:'Long'},LV=['strong short','short','neutral','long','strong long'],Y=['NQ','ES'];
 const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o),pct=(a,b)=>b?Math.round(a/b*100):0,sg=Math.sign;
 const mv=x=>x==null?'':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2)+'%';
-const lines=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+const cl=v=>v>0?'up':v<0?'dn':'',tag=(v,t)=>cl(v)?`<span class="${cl(v)}">${t}</span>`:t,mvc=x=>tag(x,mv(x)),wd=v=>tag(v,W[v]);
+const hue=t=>t.replace(/\bbullish\b/gi,m=>tag(1,m)).replace(/\bbearish\b/gi,m=>tag(-1,m));
+const lines=a=>(a||[]).map(x=>`<li>${hue(esc(x))}</li>`).join('');
 let D=null,all=false,calls={};
 try{calls=JSON.parse(localStorage.nvcCalls||'{}')||{}}catch{}
 const save=()=>{try{localStorage.nvcCalls=JSON.stringify(calls)}catch{}};
@@ -108,14 +114,20 @@ const title=n=>{const c=Y.filter(y=>sg(n[y].news)*sg(n[y].chart)<0),same=f=>sg(n
  if(same('news')&&same('chart')){const a=sg(n.NQ.news),b=sg(n.NQ.chart);if(a===b)return a?`News and charts both lean ${W[a].toLowerCase()}`:'News and charts are both neutral';
   return a?`News leans ${W[a].toLowerCase()}, charts are neutral`:`Charts ${w(b)}, news is neutral`}
  return'A mixed read from news and charts'};
+const TF={d1:'daily',h4:'4-hour',h1:'1-hour'},join=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+const say=(e,s)=>{const a=sg(e.news),b=sg(e.chart),L=v=>tag(v,v>0?'long':'short'),by=v=>Object.keys(TF).filter(k=>e[k]===v).map(k=>TF[k]),up=by('LONG'),dn=by('SHORT'),tr=(l,w)=>l.length?`the ${join(l)} trend${l.length>1?'s are':' is'} ${w}`:'';
+ const c=(b<0?[tr(dn,'down'),tr(up,'up')]:[tr(up,'up'),tr(dn,'down')]).filter(Boolean).join(', but '),f=s.fightNews+s.fightChart;
+ const head=a*b>0?`Favors ${L(a)}: news and charts agree.`:a*b<0?`No clear side: charts favor ${L(b)}, news favors ${L(a)}.`:a||b?`Leans ${L(a||b)}, from the ${a?'news':'charts'} only.`:'No lean either way.';
+ const past=a*b>0&&s.agreeN?` When they agreed before, that side was right ${s.agreeR} of ${s.agreeN} times.`:a*b<0&&f?` When they split before, news was right ${s.fightNews} of ${f} times and charts ${s.fightChart}.`:'';
+ return`<div class="say"><p><b>${head}</b>${past}</p>${c?`<p>Charts: ${c}.</p>`:''}${e.why?`<p>News: ${esc(e.why)} (${({HIGH:'high',MED:'medium',LOW:'low'})[e.newsConf]||'no'} confidence)</p>`:''}</div>`};
 function draw(){const n=D.now,t=ny();
  $('title').textContent=title(n);
  $('sub').textContent=`${n.d===t.d?'Today, ':''}${day(n.d,{weekday:'long',month:'long',day:'numeric'})}, scan saved at ${n.time.replace(' ET','')} New York time`;
  $('scale').innerHTML='<div class="row" aria-hidden="true"><span></span><div class="ends">'+LV.map(x=>`<span>${x[0].toUpperCase()+x.slice(1)}</span>`).join('')+'</div></div>'+Y.map(y=>{const e=n[y],p=v=>10+(v+2)*20,a=p(e.newsAt??e.news),b=p(e.chartAt??e.chart),k=sg(e.news)*sg(e.chart);
-  return`<div class="row"><div><h3>${esc(NM[y])}</h3><small>${k<0?'They disagree':k>0?'They agree':!e.news&&!e.chart?'Both neutral':'One is neutral'}${e.mv!=null?`. It then moved ${mv(e.mv)}`:''}</small></div><div class="track" role="img" aria-label="News ${LV[e.news+2]}, charts ${LV[e.chart+2]}"><span class="rail"></span>${[20,40,60,80].map(x=>`<i style="left:${x}%"></i>`).join('')}<span class="gap" style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></span><span class="pin news" style="left:${a}%">News</span><span class="pin chart" style="left:${b}%">Charts</span></div></div>`}).join('');
+  return`<div class="row"><div><h3>${esc(NM[y])}</h3><small>${k<0?'They disagree':k>0?'They agree':!e.news&&!e.chart?'Both neutral':'One is neutral'}${e.mv!=null?`. It then moved ${mvc(e.mv)}`:''}</small></div><div class="track" role="img" aria-label="News ${LV[e.news+2]}, charts ${LV[e.chart+2]}"><span class="rail"></span>${[20,40,60,80].map(x=>`<i style="left:${x}%"></i>`).join('')}<span class="pin news p${sg(e.news)}" style="left:${a}%">News</span><span class="pin chart p${sg(e.chart)}" style="left:${b}%">Charts</span></div>${say(e,D.stats)}</div>`}).join('');
  $('summary').textContent=n.summary+(n.shift?' '+n.shift:'');
- $('drivers').innerHTML=Y.map(y=>`<li><b>${esc(NM[y])}:</b> ${esc(n[y].why)} <span class="soft">(${({HIGH:'high',MED:'medium',LOW:'low'})[n[y].newsConf]||'no'} confidence)</span></li>`).join('')+lines(n.drivers)+lines((n.megacaps||[]).filter(x=>!/^all quiet/i.test(x)));
- $('tf').innerHTML='<thead><tr><th>Trend</th><th>Daily</th><th>4-hour</th><th>1-hour</th></tr></thead>'+Y.map(y=>`<tr><td>${esc(NM[y])}</td>${['d1','h4','h1'].map(k=>{const v=String(n[y][k]||'–');return`<td>${esc(v[0]+v.slice(1).toLowerCase())}</td>`}).join('')}</tr>`).join('');
+ $('drivers').innerHTML=lines(n.drivers)+lines((n.megacaps||[]).filter(x=>!/^all quiet/i.test(x)));
+ $('tf').innerHTML='<thead><tr><th>Trend</th><th>Daily</th><th>4-hour</th><th>1-hour</th></tr></thead>'+Y.map(y=>`<tr><td>${esc(NM[y])}</td>${['d1','h4','h1'].map(k=>{const v=String(n[y][k]||'–');return`<td>${tag(v==='LONG'?1:v==='SHORT'?-1:0,esc(v[0]+v.slice(1).toLowerCase()))}</td>`}).join('')}</tr>`).join('');
  $('events').innerHTML=lines([...(n.events||[]),...(n.earnings||[]).filter(x=>!/none notable/i.test(x))]);$('coming').hidden=!$('events').innerHTML;
  const s=D.stats,f=s.fightNews+s.fightChart;
  $('stat').innerHTML=[['News',s.newsR,s.newsN],['Charts',s.chartR,s.chartN],['When both agree',s.agreeR,s.agreeN],['News, when they disagree',s.fightNews,f]].map(([a,r,k])=>`<div class="bar"><span>${a}</span><div class="b"><span style="width:${pct(r,k)}%"></span></div><div class="big">${k?pct(r,k)+'%':'–'}<small>${r} of ${k}</small></div></div>`).join('');
@@ -123,9 +135,16 @@ function draw(){const n=D.now,t=ny();
  $('upd').textContent='Last update: '+new Date(D.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+' New York time.';
  const old=Math.floor((Date.now()-Date.parse(D.updated))/864e5);const away=location.hostname!=='coopersagent.github.io'&&location.hostname!=='localhost';$('old').hidden=old<5&&!away;
  $('old').innerHTML=`${away?'This is a copy.':`This data is ${old} days old.`} The live page is <a href="https://coopersagent.github.io/news-vs-charts">here</a>.`;
- log();mine();$('main').hidden=false}
-function log(){const R=all?D.days:D.days.slice(0,10),lean=r=>{const a=r.NQ.n,b=r.ES.n;return a===b?a?`News leaned ${W[a].toLowerCase()} on both`:'News was neutral':`News: Nasdaq ${W[a].toLowerCase()}, S&P 500 ${W[b].toLowerCase()}`};
- $('log').innerHTML=R.map((r,i)=>`<details${i?'':' open'}><summary><b>${esc(day(r.d,{weekday:'short',month:'short',day:'numeric'}))}</b><span>${esc(lean(r))}</span></summary><div class="body"><p>${esc(r.sum)}</p>${r.NQ.mv==null?'':`<p class="soft" style="margin-top:8px">From the scan to the close: Nasdaq ${mv(r.NQ.mv)}, S&amp;P 500 ${mv(r.ES.mv)}.</p>`}<ul class="src">${(r.src||[]).filter(x=>/^https:\/\//.test(x[0])).map(([u,p,t])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(p)}</b>${t?`: ${esc(t)}`:''}</a></li>`).join('')}</ul></div></details>`).join('');
+ trades();log();mine();$('main').hidden=false}
+function trades(){const z=D.zt;$('ztBox').hidden=!z;if(!z)return;
+ const p=x=>x.toLocaleString('en-US',{minimumFractionDigits:2}),tm=t=>{const[h,m]=t.slice(11).split(':');return`${h%12||12}:${m} ${h<12?'AM':'PM'}`},R=x=>tag(Math.abs(x)<.1?0:x,(x<0?'−':'+')+Math.abs(x).toFixed(2)+'R'),end={target:'Hit its target',stop:'Stopped out',be:'Stopped at break-even',flat:'Closed by the time limit'};
+ $('ztDay').textContent=day(z.d,{weekday:'long',month:'long',day:'numeric'});
+ $('zt').innerHTML=z.trades.map(t=>`<li><div><b>${esc(NM[t.y])}</b> ${wd(t.side)} at ${tm(t.t)}</div><div class="r">${t.r==null?'Open':R(t.r)}</div><div class="soft">Entry ${p(t.entry)}, stop ${p(t.stop)}, target ${p(t.target)}. ${t.r==null?'No exit logged yet.':`${end[t.out]} at ${tm(t.xt)}${t.xt.slice(0,10)!==t.t.slice(0,10)?' on '+day(t.xt.slice(0,10),{month:'long',day:'numeric'}):''}.`}</div></li>`).join('');
+ const d=z.trades.filter(t=>t.r!=null),sum=d.reduce((a,t)=>a+t.r,0);
+ $('zt').hidden=!d.length&&!z.trades.length;
+ $('ztSum').innerHTML=z.trades.length?`Total for the day: ${R(sum)} from ${z.trades.length} trade${z.trades.length>1?'s':''}. 1R is the amount risked, the distance from entry to stop. One day says little about what comes next.${d.some(t=>t.xt.slice(0,10)!==t.t.slice(0,10))?' A trade here stayed open over a market close and gained or lost on the reopening gap. The rules have since been changed to close trades before an early close.':''}`:'No trades: no setup met the rules that day.'}
+function log(){const R=all?D.days:D.days.slice(0,10),lean=r=>{const a=r.NQ.n,b=r.ES.n;return a===b?a?`News leaned ${tag(a,W[a].toLowerCase())} on both`:'News was neutral':`News: Nasdaq ${tag(a,W[a].toLowerCase())}, S&amp;P 500 ${tag(b,W[b].toLowerCase())}`};
+ $('log').innerHTML=R.map((r,i)=>`<details${i?'':' open'}><summary><b>${esc(day(r.d,{weekday:'short',month:'short',day:'numeric'}))}</b><span>${lean(r)}</span></summary><div class="body"><p>${esc(r.sum)}</p>${r.NQ.mv==null?'':`<p class="soft" style="margin-top:8px">From the scan to the close: Nasdaq ${mvc(r.NQ.mv)}, S&amp;P 500 ${mvc(r.ES.mv)}.</p>`}<ul class="src">${(r.src||[]).filter(x=>/^https:\/\//.test(x[0])).map(([u,p,t])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(p)}</b>${t?`: ${esc(t)}`:''}</a></li>`).join('')}</ul></div></details>`).join('');
  $('more').hidden=all||D.days.length<=10;$('more').textContent=`Show all ${D.days.length} days`}
 // US market holidays: no scan, so no call
 const OFF='2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' ');
@@ -136,8 +155,8 @@ function mine(){const k=slot(),pick=calls[k.d]||{},name=day(k.d,{weekday:'long',
  $('mine').innerHTML=Y.map(y=>`<div><h3>${esc(NM[y])} <span class="soft" style="font-size:15px">${FUT[y]}</span></h3><div class="seg" role="group" aria-label="${esc(NM[y])} call">${[-1,0,1].map(v=>`<button id="c${y}${v+1}" data-y="${y}" data-v="${v}" aria-pressed="${pick[y]===v}">${W[v]}</button>`).join('')}</div></div>`).join('');
  let me=0,nn=0,nw=0,nk=0,ct=0,ck=0,wait=0;const rows=[],newest=D.days[0].d;
  for(const d of Object.keys(calls).sort().reverse()){const r=D.days.find(x=>x.d===d);for(const y of Y){const v=calls[d][y];if(v==null)continue;const m=r&&r[y].mv,open=m==null&&d>=newest;
-  const c=b=>b==null?'–':!b||!m?W[b]:`<span class="${b===sg(m)?'ok':'no'}">${W[b]} <span aria-label="${b===sg(m)?'right':'wrong'}">${b===sg(m)?'✓':'✗'}</span></span>`;
-  rows.push(`<tr><td>${esc(day(d,{month:'short',day:'numeric'}))}, ${esc(NM[y])}</td><td>${c(v)}</td><td>${r?c(r[y].n):'–'}</td><td>${r?c(r[y].t):'–'}</td><td>${m!=null?mv(m):open?'Waiting':'Not scored'}</td></tr>`);
+  const c=b=>b==null?'–':!b||!m?wd(b):`${wd(b)} <span aria-label="${b===sg(m)?'right':'wrong'}">${b===sg(m)?'✓':'✗'}</span>`;
+  rows.push(`<tr><td>${esc(day(d,{month:'short',day:'numeric'}))}, ${esc(NM[y])}</td><td>${c(v)}</td><td>${r?c(r[y].n):'–'}</td><td>${r?c(r[y].t):'–'}</td><td>${m!=null?mvc(m):open?'Waiting':'Not scored'}</td></tr>`);
   if(!v)continue;if(open){wait++;continue}if(!m)continue;nn++;me+=v===sg(m);if(!r.late){if(r[y].n){nk++;nw+=r[y].n===sg(m)}if(r[y].t){ck++;ct+=r[y].t===sg(m)}}}}
  $('mineLog').hidden=!rows.length;$('mineLog').tBodies[0].innerHTML=rows.slice(0,10).join('');
  $('mineScore').textContent=nn?`You: ${me} of ${nn} right. On the same days, news got ${nw} of ${nk} and charts ${ct} of ${ck}.${wait?` ${wait} waiting for a close.`:''}`:wait?`${wait} call${wait>1?'s':''} saved, scored after that day's close.`:'Make a call and your score against the news and the charts shows up here.'}
